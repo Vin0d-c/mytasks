@@ -1,0 +1,1809 @@
+/* =====================================================
+   SWIPE NAVIGATION APPLICATION STYLES
+   ===================================================== */
+
+/* --------------- GLOBAL STYLES --------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f0f0f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 400px;
+    margin: 0 auto;
+    height: 100vh;
+    background: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --------------- TAB NAVIGATION --------------- */
+.tab-nav {
+    display: flex;
+    background: #1976D2;
+    border-bottom: none;
+    padding: 0;
+    position: relative;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    border-radius: 12px 12px 0 0;
+}
+
+.tab-btn.active {
+    color: white;
+    background: transparent;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover:not(.active) {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px 12px 0 0;
+}
+
+/* --------------- CONTENT CONTAINER --------------- */
+.content-wrapper {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.content-container {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(0%);
+}
+
+.content-container.show-tasks {
+    transform: translateX(-50%);
+}
+
+.tab-content {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    color: #333;
+    background: white;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    scroll-behavior: smooth;
+}
+
+.tab-inner {
+    padding: 20px 25px;
+    min-height: 100%;
+    padding-bottom: 100px; /* Extra space for floating button */
+}
+
+.tab-content h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.date {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.home-content p,
+.tasks-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.feature-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* Task Sections */
+.task-section {
+    margin-bottom: 30px;
+}
+
+/* Action Bar */
+.action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    background: #f0f0f0;
+    border-radius: 12px;
+    animation: slideDown 0.3s ease;
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.action-btn:focus {
+    outline: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:active {
+    outline: none !important;
+}
+
+.action-btn:focus {
+    outline: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:active {
+    outline: none !important;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn.move-up span,
+.action-btn.move-down span {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 2px;
+    transform: scaleX(1.5);
+}
+
+.action-btn.move-down span {
+    transform: scaleX(1.5) rotate(180deg);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.section-title.selected {
+    background: rgba(25, 118, 210, 0.2) !important;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
+    outline: 2px solid #1976D2;
+    outline-offset: 2px;
+}
+
+.task-list {
+    min-height: 40px;
+}
+
+.no-tasks {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    background: transparent;
+    border-radius: 25px;
+    border: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: #e8e8e8;
+    color: black;
+    border-radius: 25px;
+    border: none;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.task-item:focus {
+    outline: none;
+}
+
+.task-item.completed {
+    background: #d0d0d0;
+    color: #666;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #666;
+    opacity: 0.8;
+}
+
+.task-item.selected {
+    background: #d6d6d6 !important;
+    outline: 3px solid #007ACC;
+    outline-offset: 2px;
+    color: black;
+    position: relative;
+}
+
+.task-item.selected .task-text {
+    color: black;
+    filter: blur(1px);
+    opacity: 0.6;
+}
+
+.task-item.selected .task-date {
+    color: #333;
+    filter: blur(1px);
+    opacity: 0.6;
+}
+
+/* Inline Task Creation */
+.task-item.inline-task-creating {
+    background: transparent;
+    border: none;
+    border-radius: 25px;
+    padding: 0;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    position: relative;
+    animation: slideInFromTop 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.inline-task-input {
+    border: 2px solid #007ACC !important;
+    background: white;
+    outline: none !important;
+    font-size: 14px;
+    font-family: inherit;
+    padding: 15px 20px;
+    margin: 0;
+    color: #333;
+    width: 100%;
+    flex: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 122, 204, 0.2) !important;
+    border-radius: 25px;
+    box-sizing: border-box;
+}
+
+.inline-task-input::placeholder {
+    color: #999;
+}
+
+/* Inline Task Editing */
+.task-item.inline-task-editing {
+    background: #e8e8e8;
+    border: 2px solid #007ACC;
+    border-radius: 25px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    min-height: 20px;
+    position: relative;
+    animation: editTransition 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.inline-edit-input {
+    border: none !important;
+    background: transparent;
+    outline: none !important;
+    font-size: 14px;
+    font-family: inherit;
+    padding: 0;
+    margin: 0;
+    color: #333;
+    width: 100%;
+    flex: 1;
+    box-shadow: none !important;
+    font-weight: normal;
+}
+
+@keyframes editTransition {
+    from {
+        transform: scale(0.98);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 100px;
+    }
+}
+
+/* Task Overlay Action Bar */
+.task-overlay-action-bar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    z-index: 10;
+    animation: fadeIn 0.3s ease;
+}
+
+.task-overlay-action-bar .action-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(5px);
+}
+
+.task-overlay-action-bar .action-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+.task-overlay-action-bar .action-btn.move-up span,
+.task-overlay-action-bar .action-btn.move-down span {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.task-overlay-action-bar .action-btn.move-down span {
+    transform: rotate(180deg);
+}
+
+.task-overlay-action-bar .action-btn.ok {
+    background: rgba(0, 150, 0, 0.95);
+    color: white;
+}
+
+.task-overlay-action-bar .action-btn.ok:hover {
+    background: rgba(0, 180, 0, 1);
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* To-Do Section Headers */
+#tasks .task-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+}
+
+#tasks .task-section .section-title {
+    margin: 0;
+    flex-grow: 1;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.section-add-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    min-width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+.section-add-btn:hover {
+    color: #333;
+    background: none;
+    transform: scale(1.1);
+}
+
+.section-add-btn:focus,
+.section-add-btn:active,
+.section-add-btn:visited {
+    color: #333 !important;
+    background: none !important;
+    outline: none !important;
+}
+
+.section-add-btn {
+    transition: transform 0.3s ease;
+}
+
+/* Add Button Animation */
+.add-task-btn {
+    transition: transform 0.3s ease;
+}
+
+/* Task movement animations */
+.move-up-animation {
+    animation: slideUp 0.3s ease;
+}
+
+.move-down-animation {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(10px);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.task-text {
+    flex: 1;
+    font-size: 16px;
+    color: black;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-date {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* Floating Add Button */
+.floating-add-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    background: #1976D2;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.floating-add-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(25, 118, 210, 0.6);
+}
+
+.floating-add-btn:active {
+    transform: scale(0.95);
+}
+
+/* --------------- MODAL STYLES --------------- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 90%;
+    width: 360px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-content h3 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    color: #333;
+    text-align: center;
+}
+
+/* Creation Type Selection */
+.creation-type-selection {
+    display: block;
+}
+
+.type-selection {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.type-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 8px;
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.type-btn.active {
+    border-color: #1976D2;
+    background: #1976D2;
+    color: white;
+}
+
+.type-btn:hover:not(.active) {
+    border-color: #1976D2;
+    color: #1976D2;
+}
+
+/* Task Creation Form */
+.task-creation-form,
+.section-creation-form {
+    display: none;
+}
+
+.category-selection {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-selection::-webkit-scrollbar {
+    height: 4px;
+}
+
+.category-selection::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.category-selection::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.category-selection::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+.category-btn {
+    flex: none;
+    min-width: 80px;
+    white-space: nowrap;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 8px;
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn.active {
+    border-color: #1976D2;
+    background: #1976D2;
+    color: white;
+}
+
+.category-btn:hover:not(.active) {
+    border-color: #1976D2;
+    color: #1976D2;
+}
+
+.date-input-container {
+    margin-bottom: 20px;
+}
+
+.date-input-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.date-input-container input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+}
+
+.date-input-container input[type="date"]:focus {
+    outline: none;
+    border-color: #1976D2;
+}
+
+.task-input-container {
+    margin-bottom: 20px;
+}
+
+.task-input-container input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.task-input-container input:focus {
+    outline: none;
+    border-color: #1976D2;
+}
+
+.char-counter {
+    text-align: right;
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cancel-btn, .create-btn, .continue-btn, .back-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn, .back-btn {
+    background: #f8f9fa;
+    color: #666;
+    border: 2px solid #e9ecef;
+}
+
+.cancel-btn:hover, .back-btn:hover {
+    background: #e9ecef;
+}
+
+.create-btn, .continue-btn {
+    background: #1976D2;
+    color: white;
+}
+
+.create-btn:hover, .continue-btn:hover {
+    background: #1565C0;
+}
+
+.create-btn:disabled, .continue-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.swipe-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #e9ecef;
+}
+
+.indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.indicator-dot.active {
+    background: #1976D2;
+    transform: scale(1.2);
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+    .app-container {
+        max-width: 100%;
+        height: 100vh;
+        box-shadow: none;
+    }
+    
+    .tab-inner {
+        padding: 20px;
+    }
+    
+    .tab-content h1 {
+        font-size: 24px;
+    }
+}
+
+/* Touch feedback */
+.content-container.touching {
+    transition: none;
+}
+
+.tab-btn:active,
+.add-task-btn:active {
+    transform: scale(0.98);
+}
+
+/* Hide any unwanted browser extension elements or auto-generated icons */
+div[class*="dustbin"], 
+div[class*="trash"], 
+div[class*="delete"],
+div[class*="recycle"],
+div[id*="dustbin"],
+div[id*="trash"],
+[data-extension],
+.chrome-extension-element,
+*[class*="google-translate"],
+*[id*="google-translate"],
+*[class*="undo"],
+*[id*="undo"],
+div:contains("Task deleted"),
+div:contains("Undo"),
+*:contains("🗑️") {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Custom Confirmation Modal */
+.confirm-modal {
+    max-width: 320px;
+    text-align: center;
+    animation: scaleIn 0.3s ease-out;
+}
+
+.confirm-modal h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.confirm-modal p {
+    margin: 0 0 25px 0;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.cancel-btn:hover {
+    background: #e8e8e8;
+}
+
+.delete-btn {
+    background: #1976D2;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #1565C0;
+    transform: translateY(-1px);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --------------- HOME TAB STYLES --------------- */
+#home .task-section {
+    position: relative;
+    margin-bottom: 30px;
+    background-color: #e8e8e8;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 260px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Section Header for Home Tab */
+#home .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+#home .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    height: 2px;
+    background: #333;
+}
+
+#home .section-header .section-title {
+    margin-bottom: 0;
+    flex: 1;
+    position: relative;
+    border-bottom: none;
+}
+
+#home .section-header .add-task-btn {
+    position: static;
+    bottom: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    background: none;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+    line-height: 1.2;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transform: translateY(-2px);
+}
+
+#home .section-header .add-task-btn:hover {
+    color: #333;
+    transform: translateY(-2px) scale(1.1);
+    background: none;
+}
+
+#home .section-header .add-task-btn:focus,
+#home .section-header .add-task-btn:active,
+#home .section-header .add-task-btn:visited {
+    color: #333 !important;
+    background: none !important;
+    outline: none !important;
+}
+
+/* Weekly Swipe Area */
+.weekly-swipe-area {
+    user-select: none;
+    position: relative;
+    cursor: grab;
+    min-height: 100px;
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.weekly-swipe-area::-webkit-scrollbar {
+    display: none; /* WebKit */
+}
+
+.weekly-swipe-area:active {
+    cursor: grabbing;
+}
+
+.weekly-swipe-area.swiping {
+    background-color: rgba(0,0,0,0.02);
+}
+
+/* Daily Action Bar */
+.daily-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    animation: slideDown 0.3s ease;
+    margin-right: 15px;
+}
+
+.daily-action-bar .action-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.daily-action-bar .action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.daily-action-bar .action-btn.move-up span,
+.daily-action-bar .action-btn.move-down span {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transform: scaleX(1.2);
+}
+
+.daily-action-bar .action-btn.move-down span {
+    transform: scaleX(1.2) rotate(180deg);
+}
+
+/* To-Do Date Header */
+.date-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* To-Do Action Bar */
+.todo-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+    animation: slideDown 0.3s ease;
+}
+
+.todo-action-bar .action-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.todo-action-bar .action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.todo-action-bar .action-btn.move-up span,
+.todo-action-bar .action-btn.move-down span {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transform: scaleX(1.2);
+}
+
+.todo-action-bar .action-btn.move-down span {
+    transform: scaleX(1.2) rotate(180deg);
+}
+
+.today-indicator {
+    color: #1976D2;
+    font-weight: bold;
+    margin-left: 6px;
+    font-size: 18px;
+    vertical-align: baseline;
+}
+
+/* Week Navigation */
+.week-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.week-navigation .section-title {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.nav-arrow {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #666;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+.nav-arrow:hover {
+    background-color: rgba(0,0,0,0.1);
+}
+
+/* Task Container for Home */
+#home .task-section .task-container {
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 10px;
+    width: 100%;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    padding: 5px;
+}
+
+#home .task-section .task-container::-webkit-scrollbar {
+    display: none; /* WebKit */
+}
+
+/* Home Task Items */
+.home-task-item {
+    background-color: #7986cb;
+    color: white;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+    font-size: 14px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.home-task-item.completed {
+    background-color: #9e9e9e;
+    color: white;
+    text-decoration: line-through;
+}
+
+.home-task-item.selected {
+    background-color: #5c6bc0 !important;
+    outline: 3px solid #1976D2 !important;
+    outline-offset: 2px !important;
+    color: white;
+}
+
+.home-task-item.selected .home-task-text {
+    color: white;
+}
+
+.home-task-text {
+    flex: 1;
+    width: 100%;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    hyphens: auto;
+}
+
+/* Add Task Button for Home Sections (only for weekly section now) */
+#home .week-navigation ~ .add-task-btn {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #1976D2;
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+    transition: all 0.3s ease;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+#home .week-navigation ~ .add-task-btn:hover {
+    background-color: #1976D2;
+    transform: scale(1.05);
+}
+
+#home .week-navigation ~ .add-task-btn:focus,
+#home .week-navigation ~ .add-task-btn:active,
+#home .week-navigation ~ .add-task-btn:visited {
+    background-color: #1976D2 !important;
+    color: white !important;
+    outline: none !important;
+}
+
+/* Inline Task Creation */
+.inline-task-input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #007ACC;
+    border-radius: 25px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    color: #333;
+    outline: none;
+    margin: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 122, 204, 0.2);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.inline-task-input:focus {
+    border-color: #005a9e;
+    box-shadow: 0 6px 20px rgba(0, 122, 204, 0.25);
+    transform: translateY(-1px);
+}
+
+.inline-task-input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Inline Task Creation with Date (for Others section) */
+.inline-task-with-date {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+.inline-task-with-date .inline-task-input {
+    flex: 1;
+    margin: 0;
+}
+
+.inline-date-input {
+    width: 140px;
+    padding: 12px 15px;
+    border: 2px solid #007ACC;
+    border-radius: 20px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    color: #333;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 122, 204, 0.2);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Date input wrapper with placeholder */
+.date-input-wrapper {
+    position: relative;
+    width: 140px;
+}
+
+.date-placeholder {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-style: italic;
+    font-size: 14px;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    opacity: 1;
+}
+
+.date-input-wrapper .inline-date-input:focus + .date-placeholder {
+    opacity: 0;
+}
+
+.date-input-wrapper .inline-date-input.has-value + .date-placeholder {
+    opacity: 0;
+}
+
+.inline-date-input:focus {
+    border-color: #005a9e;
+    box-shadow: 0 6px 20px rgba(0, 122, 204, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Style the date input calendar icon */
+.inline-date-input::-webkit-calendar-picker-indicator {
+    background-color: #007ACC;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.inline-date-input::-webkit-calendar-picker-indicator:hover {
+    background-color: #005a9e;
+}
+
+/* Others section date picker in header */
+.others-date-picker {
+    display: flex;
+    align-items: center;
+    margin: 0 15px;
+}
+
+.others-date-picker .date-input-wrapper {
+    position: relative;
+    width: 120px;
+}
+
+.others-date-picker .others-date-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #007ACC;
+    border-radius: 15px;
+    font-size: 12px;
+    font-family: inherit;
+    background: white;
+    color: #333;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 122, 204, 0.15);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.others-date-picker .others-date-input:focus {
+    border-color: #005a9e;
+    box-shadow: 0 3px 8px rgba(0, 122, 204, 0.25);
+    transform: translateY(-1px);
+}
+
+.others-date-picker .date-placeholder {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-style: italic;
+    font-size: 12px;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    opacity: 1;
+}
+
+.others-date-picker .others-date-input:focus + .date-placeholder,
+.others-date-picker .others-date-input.has-value + .date-placeholder {
+    opacity: 0;
+}
+
+.others-date-picker .others-date-input::-webkit-calendar-picker-indicator {
+    background-color: #007ACC;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 1px;
+    width: 14px;
+    height: 14px;
+}
+
+.others-date-picker .others-date-input::-webkit-calendar-picker-indicator:hover {
+    background-color: #005a9e;
+}
+
+/* Floating Actions for Inline Task Creation */
+.floating-actions {
+    position: static;
+    display: flex;
+    gap: 15px;
+    background: #f8f9fa;
+    padding: 15px 20px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 12px;
+}
+
+.floating-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.floating-btn.cancel-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.floating-btn.cancel-btn:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.floating-btn.add-btn {
+    background: #28a745;
+    color: white;
+}
+
+.floating-btn.add-btn:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Daily task styles */
+.daily-task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.daily-task:hover {
+    background: #bbdefb;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+}
+
+.daily-task .task-text {
+    flex: 1;
+    text-align: left;
+}
+
+.remove-task-btn {
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-left: 10px;
+}
+
+.remove-task-btn:hover {
+    background: #d32f2f;
+    transform: scale(1.1);
+}
+
+/* =====================================================
+   FLOATING SECTION CREATOR
+   ===================================================== */
+
+.floating-section-creator {
+    margin-top: 25px;
+    padding: 0 15px 30px 15px;
+    overflow: hidden;
+}
+
+.section-separator {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #d0d0d0 20%, #d0d0d0 80%, transparent);
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.floating-section-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    position: relative;
+}
+
+.floating-add-section-btn {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4285f4 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+    flex-shrink: 0;
+    user-select: none;
+    line-height: 1;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.floating-add-section-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(66, 133, 244, 0.5);
+    background: linear-gradient(135deg, #3367d6 0%, #1565c0 100%);
+}
+
+.floating-add-section-btn:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+}
+
+.floating-add-section-btn:focus {
+    outline: none;
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+}
+
+.floating-cancel-section-btn {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4285f4 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+    flex-shrink: 0;
+    user-select: none;
+    line-height: 1;
+    transform: rotate(45deg);
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.floating-cancel-section-btn:hover {
+    transform: translateY(-2px) scale(1.05) rotate(45deg);
+    box-shadow: 0 12px 35px rgba(66, 133, 244, 0.5);
+    background: linear-gradient(135deg, #3367d6 0%, #1565c0 100%);
+}
+
+.floating-cancel-section-btn:active {
+    transform: translateY(0) scale(1) rotate(45deg);
+    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+}
+
+.floating-cancel-section-btn:focus {
+    outline: none;
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+}
+
+.inline-section-input-container {
+    flex: 1;
+    margin-right: 0;
+    animation: slideInFromLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: calc(100% - 72px);
+    overflow: hidden;
+}
+
+.inline-section-input {
+    width: 100%;
+    padding: 18px 0;
+    border: none;
+    border-bottom: 2px solid #4285f4;
+    border-radius: 0;
+    font-size: 16px;
+    font-family: inherit;
+    background: transparent;
+    color: #333;
+    outline: none;
+    box-shadow: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    font-weight: 500;
+    max-width: 100%;
+}
+
+.inline-section-input:focus {
+    border-bottom-color: #1976d2;
+    box-shadow: none;
+    transform: none;
+    background: transparent;
+}
+
+.inline-section-input::placeholder {
+    color: #9aa0a6;
+    font-style: italic;
+    font-weight: 400;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}

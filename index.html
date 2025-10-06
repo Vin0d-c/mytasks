@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swipe Navigation App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== MAIN APP CONTAINER ===== -->
+    <div class="app-container">
+        <!-- ===== TAB NAVIGATION ===== -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="home">Home</button>
+            <button class="tab-btn" data-tab="tasks">To-do</button>
+        </nav>
+        
+        <!-- ===== CONTENT CONTAINER ===== -->
+        <div class="content-wrapper"> 
+            <div class="content-container">
+                <!-- ===== HOME TAB ===== -->
+                <div class="tab-content active" id="home">
+                    <div class="tab-inner">
+                        <div class="date">1/10/2025</div>
+                        
+                        <!-- Daily Section -->
+                        <div class="task-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Daily</h2>
+                                <!-- Daily Action Bar (hidden by default) -->
+                                <div class="daily-action-bar" id="daily-action-bar" style="display: none;">
+                                    <button class="action-btn move-up" id="daily-move-up">
+                                        <span>^</span>
+                                    </button>
+                                    <button class="action-btn move-down" id="daily-move-down">
+                                        <span>^</span>
+                                    </button>
+                                    <button class="action-btn delete" id="daily-delete-task">
+                                        <span>×</span>
+                                    </button>
+                                    <button class="action-btn edit" id="daily-edit-task">
+                                        <span>✎</span>
+                                    </button>
+                                </div>
+                                <button class="add-task-btn" id="daily-add-btn" onclick="addHomeTask('daily')">+</button>
+                            </div>
+                            <div class="task-container" id="daily-tasks">
+                                <!-- Daily tasks will be added here -->
+                            </div>
+                        </div>
+
+                        <!-- Weekly Navigation Section -->
+                        <div class="task-section">
+                            <div class="section-header">
+                                <h2 class="section-title" id="current-day">Wednesday</h2>
+                                <!-- Weekly Action Bar (hidden by default) -->
+                                <div class="daily-action-bar" id="weekly-action-bar" style="display: none;">
+                                    <button class="action-btn move-up" id="weekly-move-up">
+                                        <span>^</span>
+                                    </button>
+                                    <button class="action-btn move-down" id="weekly-move-down">
+                                        <span>^</span>
+                                    </button>
+                                    <button class="action-btn delete" id="weekly-delete-task">
+                                        <span>×</span>
+                                    </button>
+                                    <button class="action-btn edit" id="weekly-edit-task">
+                                        <span>✎</span>
+                                    </button>
+                                </div>
+                                <button class="add-task-btn" id="weekly-add-btn" onclick="addHomeTask('weekly')">+</button>
+                            </div>
+                            <div class="task-container weekly-swipe-area" id="weekly-tasks">
+                                <!-- Weekly tasks will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== TO-DO TAB ===== -->
+                <div class="tab-content" id="tasks">
+                    <div class="tab-inner">
+                        <div class="date-header">
+                            <div class="date">27/9/2025</div>
+                            
+                            <!-- Action Bar (hidden by default) -->
+                            <div class="todo-action-bar" id="action-bar" style="display: none;">
+                                <button class="action-btn move-up" id="move-up">
+                                    <span>^</span>
+                                </button>
+                                <button class="action-btn move-down" id="move-down">
+                                    <span>^</span>
+                                </button>
+                                <button class="action-btn delete" id="delete-task">
+                                    <span>×</span>
+                                </button>
+                                <button class="action-btn edit" id="edit-task">
+                                    <span>✎</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Sections will be dynamically created here -->
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== MODAL DIALOGS ===== -->
+    
+    <!-- Task/Section Creation Modal (To-do Tab) -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-content">
+            <!-- Creation Type Selection (Section Only) -->
+            <div class="creation-type-selection" id="creation-type-selection">
+                <h3>Create New Section</h3>
+                <div class="type-selection">
+                    <button class="type-btn active" data-type="section">Section</button>
+                </div>
+                <div class="modal-actions">
+                    <button class="cancel-btn" id="cancel-creation">Cancel</button>
+                    <button class="continue-btn" id="continue-creation">Continue</button>
+                </div>
+            </div>
+            
+            <!-- Task Creation Form -->
+            <div class="task-creation-form" id="task-creation-form" style="display: none;">
+                <h3>Create New Task</h3>
+                
+                <!-- Category Selection -->
+                <div class="category-selection" id="category-selection">
+                    <button class="category-btn active" data-category="today">Today</button>
+                    <button class="category-btn" data-category="others">Others</button>
+                </div>
+                
+                <!-- Date Input (hidden initially) -->
+                <div class="date-input-container" id="date-container" style="display: none;">
+                    <label for="task-date">Date (optional):</label>
+                    <input type="date" id="task-date" min="">
+                </div>
+                
+                <!-- Task Input -->
+                <div class="task-input-container">
+                    <input type="text" id="task-input" placeholder="Enter your task..." maxlength="100">
+                    <div class="char-counter"><span id="char-count">0</span>/100</div>
+                </div>
+                
+                <!-- Modal Actions -->
+                <div class="modal-actions">
+                    <button class="back-btn" id="back-to-type">Back</button>
+                    <button class="create-btn" id="create-task">Create Task</button>
+                </div>
+            </div>
+            
+            <!-- Section Creation Form -->
+            <div class="section-creation-form" id="section-creation-form" style="display: none;">
+                <h3>Create New Section</h3>
+                
+                <!-- Section Input -->
+                <div class="task-input-container">
+                    <input type="text" id="section-input" placeholder="Enter section name..." maxlength="30">
+                    <div class="char-counter"><span id="section-char-count">0</span>/30</div>
+                </div>
+                
+                <!-- Modal Actions -->
+                <div class="modal-actions">
+                    <button class="back-btn" id="back-to-type-section">Back</button>
+                    <button class="create-btn" id="create-section">Create Section</button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Home Task Creation Modal (Weekly Tasks) -->
+    <div class="modal-overlay" id="home-task-modal">
+        <div class="modal-content">
+            <h3>Add New Task</h3>
+            <div class="task-input-container">
+                <textarea id="home-task-input" placeholder="Enter your task..." rows="3" maxlength="100"></textarea>
+                <div class="char-counter"><span id="home-char-count">0</span>/100</div>
+            </div>
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancel-home-task">Cancel</button>
+                <button class="create-btn" id="create-home-task">Add Task</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Confirmation Modal -->
+    <!-- Daily Task Creation Modal (Home Tab) -->
+    <div class="modal-overlay" id="daily-task-modal">
+        <div class="modal-content">
+            <h3>Create Daily Task</h3>
+            
+            <!-- Task Input -->
+            <div class="task-input-container">
+                <input type="text" id="daily-task-input" placeholder="Enter your daily task..." maxlength="100">
+                <div class="char-counter"><span id="daily-char-count">0</span>/100</div>
+            </div>
+            
+            <!-- Modal Actions -->
+            <div class="modal-actions">
+                <button class="cancel-btn" id="daily-cancel-btn">Cancel</button>
+                <button class="create-btn" id="daily-create-btn">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weekly Task Creation Modal (Home Tab) -->
+    <div class="modal-overlay" id="weekly-task-modal">
+        <div class="modal-content">
+            <h3>Create Weekly Task</h3>
+            
+            <!-- Task Input -->
+            <div class="task-input-container">
+                <input type="text" id="weekly-task-input" placeholder="Enter your weekly task..." maxlength="100">
+                <div class="char-counter"><span id="weekly-char-count">0</span>/100</div>
+            </div>
+            
+            <!-- Modal Actions -->
+            <div class="modal-actions">
+                <button class="cancel-btn" id="weekly-cancel-btn">Cancel</button>
+                <button class="create-btn" id="weekly-create-btn">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-content confirm-modal">
+            <h3 id="confirm-title">Confirm Action</h3>
+            <p id="confirm-message">Are you sure you want to proceed?</p>
+            
+            <div class="modal-actions">
+                <button class="cancel-btn" id="confirm-cancel">Cancel</button>
+                <button class="delete-btn" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html> 
